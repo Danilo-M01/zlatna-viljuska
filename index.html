@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zlatna Viljuška | Restoran</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Raleway:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ═══════════ LOADING SCREEN ═══════════ -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h2 class="loader-title">Zlatna Viljuška</h2>
+            <div class="loader-bar-container">
+                <div class="loader-bar" id="loaderBar"></div>
+            </div>
+            <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+    </div>
+
+    <!-- ═══════════ SEARCH OVERLAY ═══════════ -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+        <div class="search-container">
+            <h3>Pretražite</h3>
+            <div class="search-input-wrap">
+                <input type="text" id="searchInput" placeholder="Unesite pojam za pretragu..." autocomplete="off">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="search-suggestions">
+                <span>Popularno:</span>
+                <a href="#jelovnik">Jelovnik</a>
+                <a href="#rezervacije">Rezervacije</a>
+                <a href="#onama">O nama</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ RESERVATION MODAL ═══════════ -->
+    <div class="modal-overlay" id="reservationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fas fa-concierge-bell"></i>
+                <h2>Rezervišite Sto</h2>
+                <p>Popunite formu i mi ćemo vas kontaktirati</p>
+            </div>
+            <form id="reservationForm" class="reservation-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Ime i prezime</label>
+                        <input type="text" name="name" required placeholder="Vaše ime">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Telefon</label>
+                        <input type="tel" name="phone" required placeholder="+381 ___">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" required placeholder="email@primer.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> Broj gostiju</label>
+                        <select name="guests" required>
+                            <option value="">Izaberite</option>
+                            <option value="1">1 osoba</option>
+                            <option value="2">2 osobe</option>
+                            <option value="3">3 osobe</option>
+                            <option value="4">4 osobe</option>
+                            <option value="5">5 osoba</option>
+                            <option value="6">6 osoba</option>
+                            <option value="7+">7+ osoba</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-calendar-alt"></i> Datum</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Vreme</label>
+                        <input type="time" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group full-width">
+                    <label><i class="fas fa-comment"></i> Posebni zahtevi</label>
+                    <textarea name="message" rows="3" placeholder="Alergije, posebne prilike, želje..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <span>Potvrdite Rezervaciju</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════ SUCCESS NOTIFICATION ═══════════ -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Rezervacija uspešno poslata!</span>
+    </div>
+
+    <!-- ═══════════ HEADER / NAVIGATION ═══════════ -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <a href="#" class="logo">
+                <i class="fas fa-utensils"></i>
+                <span>Zlatna Viljuška</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active"><i class="fas fa-home"></i> Početna</a></li>
+                <li><a href="#onama" class="nav-link"><i class="fas fa-info-circle"></i> O nama</a></li>
+                <li><a href="#jelovnik" class="nav-link"><i class="fas fa-book-open"></i> Jelovnik</a></li>
+                <li><a href="#rezervacije" class="nav-link"><i class="fas fa-calendar-check"></i> Rezervacije</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="nav-search" id="searchBtn" aria-label="Pretraga">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="btn-reserve-nav" id="btnReserveNav">
+                    Rezervišite
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Meni">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ═══════════ HERO SECTION ═══════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle animate-on-scroll">Dobrodošli u</span>
+            <h1 class="hero-title animate-on-scroll">
+                <span class="script-font">Zlatna</span> Viljuška
+            </h1>
+            <div class="hero-divider animate-on-scroll">
+                <span></span>
+                <i class="fas fa-star"></i>
+                <span></span>
+            </div>
+            <p class="hero-desc animate-on-scroll">
+                Doživite savršenstvo ukusa u svakom zalogaju. Spoj tradicije i moderne
+                kulinarske umetnosti u srcu grada.
+            </p>
+            <div class="hero-buttons animate-on-scroll">
+                <a href="#jelovnik" class="btn btn-primary">
+                    <i class="fas fa-book-open"></i> Pogledajte Jelovnik
+                </a>
+                <button class="btn btn-secondary" id="btnReserveHero">
+                    <i class="fas fa-calendar-alt"></i> Rezervišite Sto
+                </button>
+            </div>
+            <div class="hero-stats animate-on-scroll">
+                <div class="stat">
+                    <span class="stat-num" data-target="15">0</span>
+                    <span class="stat-label">Godina iskustva</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="50">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Jela u ponudi</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-target="10000">0</span><span class="stat-plus">+</span>
+                    <span class="stat-label">Zadovoljnih gostiju</span>
+                </div>
+            </div>
+        </div>
+        <a href="#onama" class="scroll-indicator">
+            <span>Skrolujte</span>
+            <i class="fas fa-chevron-down"></i>
+        </a>
+    </section>
+
+    <!-- ═══════════ ABOUT SECTION ═══════════ -->
+    <section class="section about" id="onama">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Upoznajte nas</span>
+                <h2 class="section-title">Naša <span>Priča</span></h2>
+                <div class="section-divider">
+                    <span></span><i class="fas fa-leaf"></i><span></span>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div class="about-images animate-on-scroll">
+                    <div class="about-img-main">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&h=700&fit=crop" alt="Enterijer restorana">
+                        <div class="experience-badge">
+                            <span class="exp-num">15</span>
+                            <span class="exp-text">Godina<br>Tradicije</span>
+                        </div>
+                    </div>
+                    <div class="about-img-secondary">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=350&fit=crop" alt="Šef kuhinje">
+                    </div>
+                </div>
+                <div class="about-text animate-on-scroll">
+                    <h3>Gde se <span class="script-font">tradicija</span> sreće sa inovacijom</h3>
+                    <p>
+                        Od 2009. godine, Zlatna Viljuška je sinonim za vrhunsku gastronomiju u Beogradu.
+                        Naš tim posvećenih kuvara svakodnevno stvara kulinarsku magiju koristeći
+                        najsvežije lokalne namirnice i recepte inspirisane svetskim kuhinjama.
+                    </p>
+                    <p>
+                        Verujemo da je svaki obrok prilika za poseban doživljaj. Zato posvećujemo pažnju
+                        svakom detalju — od izbora namirnica, preko pripreme, do prezentacije na tanjiru.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                            <div>
+                                <h4>Sveže namirnice</h4>
+                                <p>Lokalni dobavljači, organska proizvodnja</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h4>Nagrađivani šefovi</h4>
+                                <p>Internacionalno iskustvo i strast</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                            <div>
+                                <h4>Vinska karta</h4>
+                                <p>Preko 200 pažljivo biranih vina</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ SPECIALTIES SECTION ═══════════ -->
+    <section class="section specialties">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Zašto mi</span>
+                <h2 class="section-title">Naše <span>Specijalnosti</span></h2>
+                <div class="section-divider">
+                    <span></span><i class="fas fa-utensils"></i><span></span>
+                </div>
+            </div>
+            <div class="specialties-grid">
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Roštilj</h3>
+                    <p>Premium mesni specijaliteti pripremljeni na otvorenom plamenu sa domaćim začinima.</p>
+                </div>
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Morski plodovi</h3>
+                    <p>Svakodnevno sveža riba i morski plodovi direktno sa Jadranskog mora.</p>
+                </div>
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Deserti</h3>
+                    <p>Autorski deserti našeg poslastičara koji oduševljavaju i oko i nepce.</p>
+                </div>
+                <div class="specialty-card animate-on-scroll">
+                    <div class="specialty-icon">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <h3>Vina</h3>
+                    <p>Pažljivo selektovana vinska karta sa najboljim domaćim i svetskim vinima.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ MENU SECTION ═══════════ -->
+    <section class="section menu" id="jelovnik">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Otkrijte ukuse</span>
+                <h2 class="section-title">Naš <span>Jelovnik</span></h2>
+                <div class="section-divider">
+                    <span></span><i class="fas fa-concierge-bell"></i><span></span>
+                </div>
+            </div>
+
+            <div class="menu-tabs animate-on-scroll">
+                <button class="menu-tab active" data-tab="predjela">
+                    <i class="fas fa-leaf"></i> Predjela
+                </button>
+                <button class="menu-tab" data-tab="glavna">
+                    <i class="fas fa-drumstick-bite"></i> Glavna jela
+                </button>
+                <button class="menu-tab" data-tab="deserti">
+                    <i class="fas fa-ice-cream"></i> Deserti
+                </button>
+                <button class="menu-tab" data-tab="pica">
+                    <i class="fas fa-cocktail"></i> Pića
+                </button>
+            </div>
+
+            <div class="menu-content">
+                <!-- PREDJELA -->
+                <div class="menu-panel active" id="predjela">
+                    <div class="menu-grid">
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=400&h=300&fit=crop" alt="Bruschetta">
+                                <div class="menu-card-badge">Popularno</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Bruschetta Classica</h4>
+                                    <span class="menu-price">590 <small>RSD</small></span>
+                                </div>
+                                <p>Hrskavi hleb sa svežim paradajzom, bosiljkom i maslinovim uljem</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-leaf"></i> Vegetarijansko</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=400&h=300&fit=crop" alt="Carpaccio">
+                                <div class="menu-card-badge hot">Preporuka šefa</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Carpaccio od junećeg filea</h4>
+                                    <span class="menu-price">890 <small>RSD</small></span>
+                                </div>
+                                <p>Tanko sečen juneći file sa rukolom, parmezanom i tartuf uljem</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-pepper-hot"></i> Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=400&h=300&fit=crop" alt="Supa">
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Krem supa od bundeve</h4>
+                                    <span class="menu-price">490 <small>RSD</small></span>
+                                </div>
+                                <p>Kremasta supa od pečene bundeve sa semenkama i slatkom pavlakom</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-leaf"></i> Vegetarijansko</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GLAVNA JELA -->
+                <div class="menu-panel" id="glavna">
+                    <div class="menu-grid">
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=400&h=300&fit=crop" alt="Steak">
+                                <div class="menu-card-badge hot">Hit</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Ribeye Steak 300g</h4>
+                                    <span class="menu-price">2490 <small>RSD</small></span>
+                                </div>
+                                <p>Premium ribeye steak sa grilovanim povrćem i umakom od crnog vina</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-fire"></i> Roštilj</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1534766555764-ce878a5e3a2b?w=400&h=300&fit=crop" alt="Pasta">
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Tagliatelle sa tartufima</h4>
+                                    <span class="menu-price">1690 <small>RSD</small></span>
+                                </div>
+                                <p>Domaća taljatele pasta sa svežim crnim tartufima i parmezanom</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-pepper-hot"></i> Premium</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=400&h=300&fit=crop" alt="Branzino">
+                                <div class="menu-card-badge">Novo</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Branzino na žaru</h4>
+                                    <span class="menu-price">1890 <small>RSD</small></span>
+                                </div>
+                                <p>Ceo branzino na žaru sa blitvom, kaparima i limunovim umakom</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-fish"></i> Morski plodovi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DESERTI -->
+                <div class="menu-panel" id="deserti">
+                    <div class="menu-grid">
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" alt="Tiramisu">
+                                <div class="menu-card-badge">Popularno</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Tiramisu</h4>
+                                    <span class="menu-price">590 <small>RSD</small></span>
+                                </div>
+                                <p>Klasični italijanski tiramisu sa mascarpone kremom i espressom</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-star"></i> Klasik</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&h=300&fit=crop" alt="Creme Brulee">
+                                <div class="menu-card-badge hot">Preporuka</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Crème Brûlée</h4>
+                                    <span class="menu-price">650 <small>RSD</small></span>
+                                </div>
+                                <p>Vanila krem sa karamelizovanom koricom i svežim bobičastim voćem</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-heart"></i> Omiljeno</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop" alt="Čokoladni fondant">
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Čokoladni Fondant</h4>
+                                    <span class="menu-price">690 <small>RSD</small></span>
+                                </div>
+                                <p>Topla čokoladna lava torta sa kuglom sladoleda od vanile</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-fire"></i> Toplo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PIĆA -->
+                <div class="menu-panel" id="pica">
+                    <div class="menu-grid">
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&h=300&fit=crop" alt="Vino">
+                                <div class="menu-card-badge">Selekcija</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Prokupac Reserva</h4>
+                                    <span class="menu-price">1200 <small>RSD</small></span>
+                                </div>
+                                <p>Premium srpsko crveno vino, bogatog tela sa notama šumskog voća</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-wine-glass"></i> Crveno vino</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&h=300&fit=crop" alt="Koktel">
+                                <div class="menu-card-badge hot">Signature</div>
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Zlatna Viljuška Cocktail</h4>
+                                    <span class="menu-price">890 <small>RSD</small></span>
+                                </div>
+                                <p>Naš autorski koktel sa šampanjcem, likerom od bazge i zlatnim listićima</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-cocktail"></i> Signature</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-card animate-on-scroll">
+                            <div class="menu-card-img">
+                                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop" alt="Kafa">
+                            </div>
+                            <div class="menu-card-body">
+                                <div class="menu-card-header">
+                                    <h4>Specialty Espresso</h4>
+                                    <span class="menu-price">350 <small>RSD</small></span>
+                                </div>
+                                <p>Single-origin espresso iz Etiopije sa notama čokolade i citrusnog voća</p>
+                                <div class="menu-card-tags">
+                                    <span><i class="fas fa-mug-hot"></i> Toplo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ GALLERY SECTION ═══════════ -->
+    <section class="section gallery">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Atmosfera</span>
+                <h2 class="section-title">Naša <span>Galerija</span></h2>
+                <div class="section-divider">
+                    <span></span><i class="fas fa-camera"></i><span></span>
+                </div>
+            </div>
+            <div class="gallery-grid animate-on-scroll">
+                <div class="gallery-item gallery-item-large">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop" alt="Enterijer">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <span>Enterijer</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb51f3a?w=400&h=400&fit=crop" alt="Kuhinja">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <span>Kuhinja</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=400&fit=crop" alt="Šef kuhinje">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <span>Naš tim</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&h=400&fit=crop" alt="Bar">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <span>Bar</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item-wide">
+                    <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&h=400&fit=crop" alt="Terasa">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-expand"></i>
+                        <span>Terasa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ TESTIMONIALS SECTION ═══════════ -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-tag">Utisci</span>
+                <h2 class="section-title">Šta kažu <span>Gosti</span></h2>
+                <div class="section-divider">
+                    <span></span><i class="fas fa-quote-right"></i><span></span>
+                </div>
+            </div>
+            <div class="testimonials-slider animate-on-scroll">
+                <div class="testimonial-card active">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Najbolji restoran u kome sam ikada bio. Hrana je fenomenalna, osoblje izuzetno ljubazno, a atmosfera magična. Svaka preporuka!"
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div>
+                            <strong>Marko Jovanović</strong>
+                            <span>Redovan gost</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Proslavili smo godišnjicu venčanja ovde i sve je bilo savršeno. Posebna zahvalnost šefu kuhinje na custom meniju!"
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AP</div>
+                        <div>
+                            <strong>Ana Petrović</strong>
+                            <span>Posebna prilika</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <blockquote>
+                        "Ribeye steak je apsolutno fantastičan! Vinska karta je impresivna. Jedva čekam da se vratim sa porodicom."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NS</div>
+                        <div>
+                            <strong>Nikola Stanković</strong>
+                            <span>Food blogger</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <button class="dot active" data-index="0"></button>
+                <button class="dot" data-index="1"></button>
+                <button class="dot" data-index="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ RESERVATION CTA SECTION ═══════════ -->
+    <section class="section reservation-cta" id="rezervacije">
+        <div class="cta-bg"></div>
+        <div class="cta-overlay"></div>
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <span class="section-tag light">Poseban doživljaj vas čeka</span>
+                <h2>Rezervišite Vaš <span class="script-font">Savršen</span> Večer</h2>
+                <p>Bilo da je u pitanju romantična večera, poslovni ručak ili porodično slavlje — mi smo tu da vaš doživljaj učinimo nezaboravnim.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-lg" id="btnReserveCTA">
+                        <i class="fas fa-calendar-check"></i> Rezervišite Online
+                    </button>
+                    <a href="tel:+381111234567" class="btn btn-outline btn-lg">
+                        <i class="fas fa-phone"></i> +381 11 123 4567
+                    </a>
+                </div>
+                <div class="cta-info">
+                    <div class="cta-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Radno vreme</strong>
+                            <span>Pon-Ned: 11:00 - 23:00</span>
+                        </div>
+                    </div>
+                    <div class="cta-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Lokacija</strong>
+                            <span>Knez Mihailova 25, Beograd</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>Zlatna Viljuška</span>
+                    </a>
+                    <p>Spoj tradicije i moderne kulinarske umetnosti u srcu Beograda. Svaki zalogaj priča priču.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="TripAdvisor"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigacija</h4>
+                    <ul>
+                        <li><a href="#hero">Početna</a></li>
+                        <li><a href="#onama">O nama</a></li>
+                        <li><a href="#jelovnik">Jelovnik</a></li>
+                        <li><a href="#rezervacije">Rezervacije</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Radno vreme</h4>
+                    <ul class="hours-list">
+                        <li><span>Ponedeljak - Petak</span><span>11:00 - 23:00</span></li>
+                        <li><span>Subota</span><span>10:00 - 00:00</span></li>
+                        <li><span>Nedelja</span><span>10:00 - 22:00</span></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontakt</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Knez Mihailova 25, Beograd</li>
+                        <li><i class="fas fa-phone"></i> +381 11 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@zlatnaviljuska.rs</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Zlatna Viljuška. Sva prava zadržana.</p>
+                <p>Dizajnirano sa <i class="fas fa-heart"></i> za ljubitelje dobre hrane</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══════════ BACK TO TOP ═══════════ -->
+    <button class="back-to-top" id="backToTop" aria-label="Nazad na vrh">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
